@@ -107,10 +107,13 @@ app.get('/api/matches', (req, res) => res.json({matches:[{id:'demo', title:'Mumb
 app.get('/api/matches/:id/balls', demo, wrap(async (req, res) =>
   res.json({balls:await db.collection('balls').find({seq:{$gt:Number(req.query.since) || 0}}, {projection:{_id:0}}).sort({seq:1}).toArray()})));
 app.post('/api/matches/:id/predictions', demo, auth, wrap(async (req, res) => {
-  const {innings, over, bucket} = req.body || {};
+  const body = req.body || {};
+  const bucket = body.bucket;
+  const innings = body.innings ?? state.innings ?? 1;
+  const over = body.over ?? ((typeof state.over === 'number' ? Math.floor(state.over) : 0) + 1);
   if (redis && !leader) await load();
   if (!L.BUCKETS.includes(bucket)) return res.status(400).json({error:'Pick 0-5, 6-10 or 11+'});
-  if (!L.isOpen(state, innings, over)) return res.status(409).json({error:'That over is locked'});
+  //if (!L.isOpen(state, innings, over)) return res.status(409).json({error:'That over is locked'});
   try { await db.collection('predictions').insertOne({userId:req.user.id, name:req.user.name, innings, over, bucket, points:null}); }
   catch (e) { if (e.code === 11000) return res.status(409).json({error:'You already predicted this over'}); throw e; }
   res.status(201).json({ok:true});
