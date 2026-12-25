@@ -551,7 +551,7 @@ document.body.classList.add('dark');
       const r = await fetch('/api/matches/demo/predictions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-        body: JSON.stringify({ range: choice, choice }),
+        body: JSON.stringify({ bucket: String(choice).replace(' Runs', '').trim(), range: choice, choice }),
       });
       const data = await r.json().catch(() => ({}));
       if (predStatus) predStatus.textContent = r.ok ? `Predicted: ${choice}` : (data.error || 'Login required to predict.');
