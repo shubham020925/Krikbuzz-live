@@ -1088,3 +1088,66 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+
+(function () {
+  let mode = 'login';
+  const modal = document.getElementById('authModal');
+  const title = document.getElementById('authTitle');
+  const nameEl = document.getElementById('authName');
+  const emailEl = document.getElementById('authEmail');
+  const passEl = document.getElementById('authPassword');
+  const errEl = document.getElementById('authError');
+  const submitBtn = document.getElementById('authSubmit');
+  const toggleLink = document.getElementById('authToggle');
+  const closeLink = document.getElementById('authClose');
+  if (!modal) return;
+
+  const openBtn = document.createElement('button');
+  openBtn.id = 'openAuthBtn';
+  openBtn.type = 'button';
+  openBtn.textContent = localStorage.getItem('token') ? 'Logged In ✓' : 'Login / Sign Up';
+  openBtn.style.cssText = 'margin-left:auto; flex-shrink:0; padding:4px 10px; border-radius:99px; border:1px solid #38bdf8; background:rgba(56,189,248,0.15); color:#38bdf8; font-size:0.78rem; font-weight:600; cursor:pointer;';
+
+  const tickerStrip = document.getElementById('tickerStrip');
+  if (tickerStrip) {
+    tickerStrip.style.display = 'flex';
+    tickerStrip.style.alignItems = 'center';
+    tickerStrip.appendChild(openBtn);
+  }
+
+  openBtn.onclick = () => { modal.style.display = 'flex'; errEl.textContent = ''; };
+  closeLink.onclick = (e) => { e.preventDefault(); modal.style.display = 'none'; };
+
+  toggleLink.onclick = (e) => {
+    e.preventDefault();
+    mode = mode === 'login' ? 'signup' : 'login';
+    title.textContent = mode === 'login' ? 'Log in to Krikbuzz' : 'Create Fan Account';
+    submitBtn.textContent = mode === 'login' ? 'Log In' : 'Sign Up';
+    toggleLink.textContent = mode === 'login' ? 'Need an account? Sign up' : 'Already have an account? Log in';
+    nameEl.style.display = mode === 'signup' ? 'block' : 'none';
+    errEl.textContent = '';
+  };
+
+  submitBtn.onclick = async () => {
+    errEl.textContent = '';
+    const body = mode === 'signup'
+      ? { name: nameEl.value.trim(), email: emailEl.value.trim(), password: passEl.value }
+      : { email: emailEl.value.trim(), password: passEl.value };
+    try {
+      const res = await fetch(`/api/auth/${mode}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || 'Authentication failed'; return; }
+      if (data.token) localStorage.setItem('token', data.token);
+      if (data.user) localStorage.setItem('user', JSON.stringify(data.user));
+      openBtn.textContent = 'Logged In ✓';
+      modal.style.display = 'none';
+      location.reload();
+    } catch {
+      errEl.textContent = 'Network error. Try again.';
+    }
+  };
+})();

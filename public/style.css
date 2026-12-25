@@ -481,7 +481,7 @@ body.dark .panel {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px), (max-height: 500px) and (orientation: landscape) {
   #demoMatchBanner {
     /* Turn off background-repeat and anchor the image cleanly at the top */
     background-image: url('/ind-vs-aus.jpg') !important;
