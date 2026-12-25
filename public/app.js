@@ -287,20 +287,7 @@ async function init() {
 }
 init();
 
-// Light / Dark Mode Toggle
-const themeBtn = document.getElementById('themeToggle');
-const savedTheme = localStorage.getItem('krikbuzz-theme');
-
-if (savedTheme === 'dark') {
-  document.body.classList.add('dark');
-  if (themeBtn) themeBtn.textContent = 'Light';
-}
-
-themeBtn?.addEventListener('click', () => {
-  const isDark = document.body.classList.toggle('dark');
-  themeBtn.textContent = isDark ? 'Light' : 'Dark';
-  localStorage.setItem('krikbuzz-theme', isDark ? 'dark' : 'light');
-});
+document.body.classList.add('dark');
 
 // ===== Round 2 Demo Hub: Realistic T20 Score, Overs Cap & Replay Fix =====
 (function () {
