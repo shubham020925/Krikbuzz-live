@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Krikbuzz — Live Cricket Scores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cricket Stadium Splash Intro -->
+<div id="splashIntro" style="position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(rgba(15,23,42,0.72),rgba(15,23,42,0.88)), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; transition:opacity 0.6s ease;">
+  <div style="font-size:3rem; font-weight:900; color:#fff; letter-spacing:0.06em; text-shadow:0 4px 20px rgba(0,0,0,0.6);">krik<span style="color:#10b981;">buzz</span></div>
+  <div style="color:#cbd5e1; margin-top:8px; font-size:1rem; letter-spacing:0.12em; text-transform:uppercase;">Live Match Centre • AI Powered</div>
+</div>
+  <!-- 1. Top Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">krik<span>buzz</span></div>
+      <nav class="nav-links">
+  <a href="#hub" id="tabLiveHub" class="active">Demo Hub</a>
+  <a href="#scores" id="filterAll">Real Scores</a>
+  <a href="#live" id="filterLive">Live</a>
+  <a href="#done" id="filterDone">Results</a>
+  <a href="#upcoming" id="filterUpcoming">Upcoming</a>
+  <a href="#news" id="tabNews">News</a>
+</nav>
+      <div class="nav-right">
+        <span id="status" class="status-pill">Connecting...</span>
+        <button id="themeToggle" class="theme-toggle" title="Switch Light/Dark Mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Dark Match Ticker Strip -->
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="tickerStrip">
+      <span class="ticker-label">MATCHES</span>
+      <span class="ticker-loading">Loading matches...</span>
+    </div>
+  </div>
+
+  <!-- 3. Horizontal Match Cards Carousel -->
+  <section class="..." id="realMatchesStrip" style="display:none;">
+  <div class="..." id="matchCards">
+    <div class="...">Loading live cricket matches...</div>
+  </div>
+</section>
+
+<!-- 4. Main 3-Column Cricbuzz Layout -->
+<main class="..." id="realMatchesMain" style="display:none;">
+    <!-- Left Column: Latest Cricket News -->
+    <aside class="panel left-col">
+      <h3 class="panel-title">LATEST NEWS</h3>
+      <ul id="newsList" class="news-list">
+        <li>Loading latest cricket news...</li>
+      </ul>
+    </aside>
+
+    <!-- Center Column: Active Match + Full Scorecard -->
+    <section class="panel center-col" id="matchDetail">
+      <div class="detail-header">
+        <span class="badge" id="detailType">MATCH</span>
+        <span class="detail-date" id="detailDate"></span>
+      </div>
+      <h2 id="detailTitle">Select a match from the cards above</h2>
+      <p class="detail-venue" id="detailVenue"></p>
+
+      <div class="score-box" id="detailScores">
+        <p class="detail-status" id="detailStatus">Scores will appear here.</p>
+      </div>
+
+      <h3 class="panel-title" style="margin-top:16px;">SCORECARD</h3>
+      <div id="scorecardArea" class="scorecard-area">
+        <p class="muted">Click a match card to load batting & bowling figures.</p>
+      </div>
+    </section>
+
+    <!-- Right Column: Ask AI -->
+    <aside class="panel right-col">
+      <h3 class="panel-title">ASK THE MATCH (AI)</h3>
+      <form id="askForm" class="ask-form">
+        <input id="askInput" type="text" placeholder="e.g. Who took the most wickets?" required maxlength="200">
+        <button type="submit">Ask</button>
+      </form>
+      <div class="voice-controls">
+        <button type="button" id="voiceBtn" class="voice-btn">🎤 speak</button>
+        <button type="button" id="speakToggleBtn" class="voice-btn secondary">🔊 Voice Reply: ON</button>
+      </div>
+      <p id="askAnswer" class="ask-answer">Select a match and ask or speak a question.</p>
+
+     
+    </aside>
+  </main>
+<!-- 5. Round 2 Demo Hub -->
+<section id="liveHubSection" style="max-width:1300px; margin:20px auto; padding:0 16px;">
+  <!-- Match Header Banner -->
+  <div id="demoMatchBanner" style="background:var(--card-bg,#fff); border:1px solid var(--border,#ddd); border-radius:12px; padding:16px 20px; margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+    <div>
+   
+      <h2 id="demoMatchTitle" style="margin:4px 0;">IND vs AUS — Demo T20</h2>
+      <div id="demoScore" style="font-size:1.6rem; font-weight:800;">Loading live state...</div>
+    </div>
+    <div id="demoSummaryStats" style="display:flex; gap:16px; flex-wrap:wrap; font-size:0.9rem;">
+      <span><b>Overs:</b> <span id="demoOvers">0.0</span></span>
+      <span><b>4s/6s:</b> <span id="demoBoundaries">0 / 0</span></span>
+      <span><b>Last Event:</b> <span id="demoLastEvent">—</span></span>
+    </div>
+  </div>
+
+  <!-- Men / Women 10-Team Switcher -->
+  <div style="background:var(--card-bg,#fff); border:1px solid var(--border,#ddd); border-radius:10px; padding:12px 16px; margin-bottom:16px;">
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+      <b>Category:</b>
+      <button type="button" id="catMenBtn" onclick="window.setTeamCategory('men')">Men (5 Teams)</button>
+      <button type="button" id="catWomenBtn" onclick="window.setTeamCategory('women')">Women (5 Teams)</button>
+    </div>
+    <div id="teamButtonsRow" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+  </div>
+
+  <h4 style="margin:14px 0 6px;">Playing XI <span style="font-size:0.75rem; font-weight:400; opacity:0.8;">(click any player for stats)</span></h4>
+      <div id="demoSquadCard" style="display:grid; gap:4px; font-size:0.85rem;"></div>
+
+  <!-- 3-Column Broadcast Grid -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px;">
+    <!-- Col 1: Ball-by-Ball + Mini Scorecard -->
+    <div style="background:var(--card-bg,#fff); padding:16px; border-radius:10px; border:1px solid var(--border,#ddd);">
+      <h3>Ball-by-Ball Commentary</h3>
+      <div id="demoFeed" style="max-height:300px; overflow-y:auto; font-size:0.9rem; margin-top:8px;"></div>
+      <h4 style="margin:14px 0 6px;">Demo Scorecard</h4>
+      <div id="demoScorecard" style="font-size:0.85rem; line-height:1.5;">Waiting for balls...</div>
+    </div>
+
+    <!-- Col 2: Predictions + Leaderboard -->
+    <div style="background:var(--card-bg,#fff); padding:16px; border-radius:10px; border:1px solid var(--border,#ddd);">
+      <h3>Predict Next Over & Leaderboard</h3>
+      <div style="display:flex; gap:8px; margin:10px 0;">
+        <button type="button" onclick="sendPrediction('0-5')">0-5 Runs</button>
+        <button type="button" onclick="sendPrediction('6-10')">6-10 Runs</button>
+        <button type="button" onclick="sendPrediction('11+')">11+ Runs</button>
+      </div>
+      <p id="predStatus" style="font-size:0.85rem; margin-bottom:10px;"></p>
+      <h4>Top Fans</h4>
+      <div id="leaderboardList" style="margin-top:6px; font-size:0.9rem;"></div>
+    </div>
+
+    <!-- Col 3: Fan Chat + Ask AI -->
+    <div style="background:var(--card-bg,#fff); padding:16px; border-radius:10px; border:1px solid var(--border,#ddd); display:flex; flex-direction:column; gap:12px;">
+      <div>
+            <h3>Fan Chat</h3>
+            <div id="chatMessages" style="max-height:150px; overflow-y:auto; margin:6px 0; font-size:0.9rem;"></div>
+            <form id="chatForm" style="display:flex; gap:6px; align-items:center; margin-top:6px;">
+              <input id="chatInput" type="text" placeholder="Chat with fans..." maxlength="200" style="flex:1; min-width:0;">
+              <button type="submit" style="white-space:nowrap;">Send</button>
+              <button type="button" id="chatVoiceBtn" style="white-space:nowrap;" title="Speak your message">🎤</button>
+            </form>
+            <p id="chatError" style="color:#f87171; font-size:0.82rem; margin:4px 0 0;"></p>
+          </div>
+          <div style="border-top:1px solid var(--border,#ddd); padding-top:10px;">
+            <h3>Ask the Match (AI)</h3>
+            <form id="demoAskForm" style="display:flex; gap:6px; align-items:center; margin-top:8px;">
+              <input id="demoAskInput" type="text" placeholder="e.g. most sixes, top scorer, wickets..." maxlength="200" style="flex:1; min-width:0;">
+              <button type="submit" style="white-space:nowrap;">Ask</button>
+              <button type="button" id="demoVoiceBtn" style="white-space:nowrap;" title="Speak your question">🎤 Speak</button>
+            </form>
+            <p id="demoAskAnswer" style="font-size:0.88rem; margin-top:8px;">Ask anything about the demo match.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- Player Career Stats Modal -->
+<div id="playerModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.72); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:var(--card-bg,#1e293b); color:var(--text,#f1f5f9); border:1px solid var(--border,#334155); border-radius:12px; max-width:380px; width:100%; padding:20px; position:relative;">
+    <button type="button" onclick="document.getElementById('playerModal').style.display='none'" style="position:absolute; top:12px; right:12px; padding:4px 10px;">✕</button>
+    <h3 id="pmName" style="margin:0 0 4px;">Player Name</h3>
+    <div id="pmRole" style="font-size:0.85rem; color:#93c5fd; margin-bottom:14px;">Role</div>
+    <div id="pmStats" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.9rem;"></div>
+  </div>
+</div>
+  <script src="app.js"></script>
+</body>
+</html>
