@@ -437,7 +437,7 @@ body.dark .panel {
   position: relative;
   overflow: hidden;
  background: linear-gradient(to right, rgba(15,23,42,0.82), rgba(15,23,42,0.38), rgba(15,23,42,0.82)),
-              url('images/ind-vs-aus.jpg') center / contain no-repeat !important;
+              url('/ind-vs-aus.jpg') center / contain no-repeat !important;
   background-color: #0f172a !important;
   min-height: 200px;
 }
