@@ -481,3 +481,25 @@ body.dark .panel {
   }
 }
 
+@media (max-width: 768px) {
+  #demoMatchBanner {
+    /* Turn off background-repeat and anchor the image cleanly at the top */
+    background-image: url('/ind-vs-aus.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-position: top center !important;
+    background-size: 100% 180px !important; /* Image fills top 180px */
+    background-color: #0f172a !important;   /* Solid dark background below */
+
+    /* Push all scorecard text neatly below the 180px image + 12px gap */
+    padding-top: 192px !important;
+
+    /* Put scorecard (left) and overs/stats (right) side-by-side */
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+
