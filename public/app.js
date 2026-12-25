@@ -1082,3 +1082,9 @@ if (groundBox) {
     if (e.key === 'Enter' && chatInput.value.trim()) updateMood(chatInput.value);
   });
 })();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}

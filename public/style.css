@@ -501,5 +501,9 @@ body.dark .panel {
     flex-wrap: wrap !important;
     gap: 10px !important;
   }
+  #aiHudBar {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
 }
 
