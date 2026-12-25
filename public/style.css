@@ -442,3 +442,42 @@ body.dark .panel {
   min-height: 200px;
 }
 
+/* ===== Mobile Responsive Fix ===== */
+@media (max-width: 768px) {
+  /* 1. Make top navbar horizontally scrollable on one clean line */
+  header nav {
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 4px;
+  }
+
+  /* 2. Fill hero banner cleanly and stack score text neatly */
+  .hero,
+  .hero-banner,
+  .match-hero {
+    background-size: cover !important;
+    background-position: center !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* 3. Stack the 3 HUD cards (Win Prob, Pitch, Mini Ground) full-width */
+  .hud-grid,
+  .stats-row,
+  .match-hud {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* 4. Ensure buttons and team chips wrap cleanly */
+  .team-filters,
+  .category-bar {
+    flex-wrap: wrap;
+  }
+}
+
