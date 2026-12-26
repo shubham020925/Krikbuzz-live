@@ -1085,7 +1085,7 @@ if (groundBox) {
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-   navigator.serviceWorker.register('/sw.js?v=2').catch(() => {});
+   navigator.serviceWorker.register('/sw.js?v=3').catch(() => {});
   });
 }
 
@@ -1108,12 +1108,18 @@ if ('serviceWorker' in navigator) {
   openBtn.textContent = localStorage.getItem('token') ? 'Logged In ✓' : 'Login / Sign Up';
   openBtn.style.cssText = 'margin-left:auto; flex-shrink:0; padding:4px 10px; border-radius:99px; border:1px solid #38bdf8; background:rgba(56,189,248,0.15); color:#38bdf8; font-size:0.78rem; font-weight:600; cursor:pointer;';
 
-  const tickerStrip = document.getElementById('tickerStrip');
-  if (tickerStrip) {
-    tickerStrip.style.display = 'flex';
-    tickerStrip.style.alignItems = 'center';
-    tickerStrip.appendChild(openBtn);
-  }
+  const target = document.getElementById('tickerStrip') || document.querySelector('header') || document.querySelector('nav');
+if (target) {
+  target.style.display = 'flex';
+  target.style.alignItems = 'center';
+  target.appendChild(openBtn);
+} else {
+  openBtn.style.position = 'fixed';
+  openBtn.style.top = '12px';
+  openBtn.style.right = '12px';
+  openBtn.style.zIndex = '9998';
+  document.body.appendChild(openBtn);
+}
 
   openBtn.onclick = () => { modal.style.display = 'flex'; errEl.textContent = ''; };
   closeLink.onclick = (e) => { e.preventDefault(); modal.style.display = 'none'; };
